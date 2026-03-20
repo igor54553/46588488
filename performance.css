@@ -1,0 +1,568 @@
+/* ===== PERFORMANCE — максимальна плавність, 120Hz feel ===== */
+
+/* 1. Плавний скрол — нативний smooth + правильний offset */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+section[id] {
+    scroll-margin-top: 80px;
+}
+
+@media (max-width: 1024px) {
+    html {
+        scroll-padding-top: 70px;
+    }
+    section[id] {
+        scroll-margin-top: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        scroll-padding-top: 60px;
+    }
+    section[id] {
+        scroll-margin-top: 60px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* 2. Touch — кращий scroll на мобільних */
+body {
+    -webkit-overflow-scrolling: touch;
+    touch-action: manipulation;
+}
+
+/* 3. GPU-шар для важких контейнерів */
+.hero,
+.hero__background,
+.hero__content-wrapper,
+.animated-bg,
+.sidebar,
+.mobile-menu,
+.mobile-header,
+.gallery__grid--premium,
+.testimonials__carousel,
+.course-description__bento,
+.courses__bento,
+.courses__grid-five,
+.booking__wrapper,
+.main-content {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* 4. Paint containment — тільки для course/program (gallery без — плавніший скрол) */
+.course__card,
+.program__card-inner {
+    contain: paint;
+}
+
+/* 4b. content-visibility вимкнено — викликає лаги скролу */
+
+/* 5. Scroll progress */
+.scroll-progress {
+    transform: translateZ(0);
+}
+
+/* 6. AOS елементи — GPU-анімації */
+[data-aos] {
+    transform: translateZ(0);
+}
+
+[data-aos].aos-animate {
+    transform: translateZ(0);
+}
+
+/* 7. Картки — paint тільки для course (gallery без contain — плавніше) */
+.course__card-elegant,
+.program__card {
+    contain: paint;
+}
+
+/* 8. Зображення — легкий GPU, без важкого image-rendering */
+.company__photo-img,
+.course-description__photo-img,
+.courses__photo-img,
+.testimonials__photo-img,
+.booking__photo-img,
+.gallery__photo-img,
+.gallery__photo img,
+.hero__image,
+.hero__portrait-img,
+.hero__mobile-portrait-img {
+    transform: translateZ(0);
+}
+
+
+/* 9. will-change — тільки для активної анімації */
+.mobile-menu {
+    will-change: transform;
+}
+
+.mobile-menu:not(.active) {
+    will-change: auto;
+}
+
+.hero__glow-orb,
+.hero__decor,
+.hero__leaf {
+    will-change: transform;
+}
+
+@media (min-width: 1025px) {
+    .hero__large-text-block,
+    .hero__description-box,
+    .hero__info-item,
+    .course__card-elegant,
+    .testimonial__card,
+    .booking__form-wrapper,
+    .gallery__card-frame,
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .hero__large-text-block,
+    .hero__description-box,
+    .course__card-elegant,
+    .testimonial__card,
+    .booking__form-wrapper,
+    .gallery__card-frame,
+    .hero__portrait {
+        will-change: auto !important;
+        transform: none;
+    }
+
+    .hero__glow-orb,
+    .hero__decor,
+    .hero__leaf,
+    .section__title,
+    .hero__name-text {
+        will-change: auto !important;
+    }
+
+    .hero__glow-orb--3,
+    .hero__decor--3,
+    .hero__decor--4,
+    .hero__leaf--3,
+    .hero__leaf--4,
+    .hero__leaf--5,
+    .hero__leaf--6,
+    .hero__leaf--7,
+    .hero__leaf--8 {
+        display: none !important;
+        animation: none !important;
+    }
+
+    .hero__large-text-block-accent,
+    .hero__name-text,
+    .hero__info-bar,
+    .testimonial__card.active {
+        animation: none !important;
+    }
+
+    .animated-bg {
+        opacity: 0.45;
+    }
+}
+
+/* 10. Мобільні — зменшити дорогі ефекти */
+@media (max-width: 768px) {
+    .mobile-header,
+    .mobile-menu {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+    
+    .mobile-menu__backdrop.active {
+        backdrop-filter: blur(1px);
+        -webkit-backdrop-filter: blur(1px);
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-header,
+    .mobile-menu {
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+}
+
+/* 10b. Зменшити blur на слабких пристроях */
+@media (max-width: 1024px) {
+    :root {
+        --glass-blur: blur(8px) saturate(120%);
+    }
+}
+
+/* 10c. Планшети/мобільні — вимкнення дорогих декоративних ефектів */
+@media (max-width: 1024px) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animated-bg,
+    .hero__particles,
+    .hero__glow-orb,
+    .hero__decor,
+    .hero__leaves,
+    .hero__scroll-indicator,
+    .hero__mobile-bg-pattern,
+    .hero__mobile-portrait-center::before,
+    .course__card-elegant::before,
+    .course__card-elegant::after {
+        display: none !important;
+        animation: none !important;
+    }
+
+    /* Курси: кольорова смуга + номер — не вимикати */
+    .courses__grid-five .course__card-elegant::before,
+    .courses__grid-five .course__card-elegant::after {
+        display: block !important;
+        animation: none !important;
+    }
+
+    .hero__mobile-wrapper,
+    .hero__mobile-learn-section,
+    .hero__mobile-schedule-item,
+    .hero__mobile-target-card,
+    .course__card-elegant,
+    .booking__form-wrapper,
+    .gallery__card-frame,
+    .testimonial__card,
+    .program__card-inner {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    .hero__mobile-wrapper {
+        padding-bottom: 20px !important;
+    }
+
+    .hero__mobile-top-title {
+        padding: 20px 18px 18px !important;
+        gap: 10px !important;
+    }
+
+    .hero__mobile-badge {
+        padding: 7px 16px !important;
+        letter-spacing: 2px !important;
+        box-shadow: none !important;
+    }
+
+    .hero__mobile-top-title .hero__mobile-title-text {
+        font-size: clamp(34px, 11vw, 48px) !important;
+        line-height: 0.98 !important;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    .hero__mobile-content-around {
+        gap: 20px !important;
+        padding: 0 16px 28px !important;
+    }
+
+    .hero__mobile-schedule {
+        gap: 10px !important;
+    }
+
+    .hero__mobile-schedule-item {
+        padding: 16px 12px !important;
+        border-radius: 18px !important;
+        background: linear-gradient(180deg, rgba(44, 29, 20, 0.96), rgba(31, 20, 13, 0.98)) !important;
+    }
+
+    .hero__mobile-learn-section {
+        padding: 22px 18px !important;
+        border-radius: 20px !important;
+        background: linear-gradient(180deg, rgba(42, 28, 19, 0.96), rgba(30, 20, 13, 0.98)) !important;
+    }
+
+    .hero__mobile-course-description {
+        font-size: 15px !important;
+        line-height: 1.65 !important;
+        padding: 0 4px !important;
+    }
+
+    .hero__mobile-target-grid,
+    .gallery__grid--two {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .company--photo,
+    .course-description--photo,
+    .courses--photo,
+    .gallery--photo,
+    .testimonials--photo,
+    .booking--photo {
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .company__photo-bg,
+    .course-description__photo-bg,
+    .courses__photo-bg,
+    .gallery__photo-bg,
+    .testimonials__photo-bg,
+    .booking__photo-bg {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        display: block !important;
+    }
+
+    .company__photo-img,
+    .course-description__photo-img,
+    .courses__photo-img,
+    .gallery__photo-img,
+    .testimonials__photo-img,
+    .booking__photo-img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    .company__photo-overlay {
+        background: rgba(12, 8, 5, 0.78) !important;
+    }
+
+    .course-description__photo-overlay {
+        background: rgba(26, 18, 11, 0.72) !important;
+    }
+
+    .courses__photo-overlay {
+        background: rgba(45, 27, 15, 0.76) !important;
+    }
+
+    .gallery__photo-overlay {
+        background: linear-gradient(180deg, rgba(26, 18, 11, 0.54) 0%, rgba(45, 27, 15, 0.66) 50%, rgba(26, 18, 11, 0.78) 100%) !important;
+    }
+
+    .testimonials__photo-overlay {
+        background: linear-gradient(180deg, rgba(26, 18, 11, 0.78) 0%, rgba(45, 27, 15, 0.74) 50%, rgba(26, 18, 11, 0.82) 100%) !important;
+    }
+
+    .booking__photo-overlay {
+        background: rgba(45, 27, 15, 0.74) !important;
+    }
+
+    .hero__mobile-target-card {
+        min-height: 0 !important;
+        padding: 18px 16px !important;
+        border-radius: 18px !important;
+        background: linear-gradient(180deg, rgba(42, 28, 19, 0.96), rgba(30, 20, 13, 0.98)) !important;
+    }
+
+    .hero__mobile-target-card-text {
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+    }
+
+    .hero__mobile-portrait-img {
+        width: min(280px, 82vw) !important;
+        border-radius: 22px !important;
+        border-width: 2px !important;
+        box-shadow: 0 20px 52px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    .courses__grid-five {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+        max-width: 100% !important;
+        padding: 0 14px !important;
+        margin-top: 24px !important;
+    }
+
+    .courses__grid-five .course__card-elegant,
+    .courses__grid-five .course__card-featured-elegant {
+        grid-column: auto !important;
+        transform: none !important;
+        border-radius: 18px !important;
+        padding: 22px 18px !important;
+        background: linear-gradient(180deg, rgba(40, 28, 20, 0.96), rgba(28, 19, 13, 0.98)) !important;
+    }
+
+    .courses__grid-five .course__card-elegant:hover,
+    .courses__grid-five .course__card-featured-elegant:hover {
+        transform: none !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32) !important;
+    }
+
+    .course__card-ribbon {
+        right: -28px !important;
+        top: 14px !important;
+        padding: 5px 34px !important;
+        font-size: 10px !important;
+    }
+
+    .gallery__card-frame {
+        padding: 0 !important;
+        overflow: hidden !important;
+        border-radius: 20px !important;
+    }
+
+    .gallery__card-photos,
+    .gallery__card-photos--works,
+    .gallery__card-photos--students {
+        aspect-ratio: 16 / 10 !important;
+        min-height: 320px !important;
+        gap: 6px !important;
+        padding: 6px !important;
+        width: 100% !important;
+    }
+
+    .gallery__photo,
+    .gallery__photo img {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .booking__wrapper {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+
+    .booking__content,
+    .booking__form-wrapper {
+        max-width: 100% !important;
+    }
+
+    .booking__form-wrapper {
+        padding: 22px 18px !important;
+        border-radius: 20px !important;
+        background: linear-gradient(180deg, rgba(40, 28, 20, 0.96), rgba(28, 19, 13, 0.98)) !important;
+    }
+
+    .mobile-header,
+    .mobile-menu {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(12, 9, 7, 0.98) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero__mobile-top-title .hero__mobile-title-text {
+        font-size: clamp(30px, 10vw, 40px) !important;
+        letter-spacing: 0.01em !important;
+    }
+
+    .hero__mobile-schedule {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .hero__mobile-schedule-item {
+        padding: 14px 10px !important;
+    }
+
+    .hero__mobile-learn-list li {
+        font-size: 13px !important;
+        gap: 10px !important;
+    }
+
+    .hero__mobile-target-card-title {
+        font-size: 11px !important;
+    }
+
+    .hero__mobile-target-card-text {
+        font-size: 12px !important;
+    }
+
+    .courses__grid-five,
+    .gallery__grid--two {
+        gap: 12px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .gallery__card-photos,
+    .gallery__card-photos--works,
+    .gallery__card-photos--students {
+        aspect-ratio: 4 / 3 !important;
+        min-height: 260px !important;
+        gap: 4px !important;
+        padding: 4px !important;
+    }
+}
+
+/* 11. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .hero__glow-orb,
+    .hero__decor,
+    .hero__leaf,
+    .particle,
+    .hero__scroll-indicator,
+    .cursor-glow,
+    .cursor-dot,
+    .mobile-menu {
+        will-change: auto !important;
+    }
+    
+    [data-aos] {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 12. Preloader — GPU */
+#preloader .preloader__icon-glow,
+#preloader .preloader__icon,
+#preloader .preloader__nail,
+#preloader .preloader__progress-bar {
+    transform: translateZ(0);
+}
+
+/* 13. Cursor glow — GPU */
+.cursor-glow,
+.cursor-dot {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* 14. Запобігання layout thrash — фіксовані елементи */
+.mobile-header,
+.sidebar,
+.scroll-progress {
+    contain: layout style paint;
+}
+
+/* 15. Skip link — доступність */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 10001;
+    padding: 12px 20px;
+    background: #FF7F50;
+    color: #0a0a0a;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 16px;
+    outline: 2px solid #FFF8DC;
+    outline-offset: 2px;
+}
+
+

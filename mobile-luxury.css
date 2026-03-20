@@ -1,0 +1,867 @@
+@media (max-width: 1024px) {
+    :root {
+        --mobile-shell: linear-gradient(180deg, rgba(20, 13, 9, 0.98) 0%, rgba(33, 22, 15, 0.98) 100%);
+        --mobile-card: linear-gradient(180deg, rgba(43, 29, 20, 0.94) 0%, rgba(27, 19, 13, 0.98) 100%);
+        --mobile-card-soft: linear-gradient(180deg, rgba(54, 38, 27, 0.9) 0%, rgba(31, 22, 15, 0.96) 100%);
+        --mobile-border: 1px solid rgba(255, 160, 122, 0.14);
+        --mobile-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+        --mobile-glow: 0 0 0 1px rgba(255, 160, 122, 0.06), 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    body {
+        background: #140d09 !important;
+        padding-bottom: 92px !important;
+    }
+
+    .main-content {
+        padding-top: 74px !important;
+    }
+
+    .mobile-header {
+        padding: 12px 14px !important;
+        background: rgba(12, 9, 7, 0.9) !important;
+        border-bottom: 1px solid rgba(255, 160, 122, 0.12) !important;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22) !important;
+        backdrop-filter: blur(14px) saturate(130%) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
+    }
+
+    .mobile-header__content {
+        min-height: 46px !important;
+    }
+
+    .mobile-header__logo {
+        gap: 12px !important;
+    }
+
+    .mobile-header__logo i {
+        width: 38px !important;
+        height: 38px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 12px !important;
+        background: linear-gradient(135deg, rgba(255, 127, 80, 0.16), rgba(255, 160, 122, 0.08)) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+        font-size: 18px !important;
+    }
+
+    .mobile-header__logo span {
+        font-size: 16px !important;
+        letter-spacing: 0.02em !important;
+    }
+
+    .mobile-menu-toggle {
+        width: 46px !important;
+        height: 46px !important;
+        border-radius: 14px !important;
+        background: linear-gradient(180deg, rgba(255, 127, 80, 0.12), rgba(255, 127, 80, 0.06)) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+        padding: 10px !important;
+    }
+
+    .mobile-menu-toggle span {
+        height: 2px !important;
+        border-radius: 999px !important;
+        box-shadow: none !important;
+    }
+
+    .mobile-menu {
+        width: min(88vw, 380px) !important;
+        padding: 88px 18px 24px !important;
+        background: linear-gradient(180deg, rgba(10, 8, 6, 0.98), rgba(22, 15, 11, 0.99)) !important;
+        border-left: 1px solid rgba(255, 160, 122, 0.12) !important;
+        box-shadow: -24px 0 48px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .mobile-menu__close {
+        top: 18px !important;
+        right: 18px !important;
+        width: 42px !important;
+        height: 42px !important;
+        background: rgba(255, 127, 80, 0.12) !important;
+        border: 1px solid rgba(255, 160, 122, 0.14) !important;
+    }
+
+    .mobile-menu__nav {
+        gap: 10px !important;
+        margin-bottom: 26px !important;
+    }
+
+    .mobile-menu__link {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        padding: 14px 16px !important;
+        border-radius: 16px !important;
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: 1px solid rgba(255, 255, 255, 0.04) !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+    }
+
+    .mobile-menu__link i {
+        width: 18px !important;
+        text-align: center !important;
+        color: var(--orange-light) !important;
+    }
+
+    .mobile-menu__contact {
+        padding: 16px !important;
+        border-radius: 18px !important;
+        background: rgba(255, 127, 80, 0.06) !important;
+        border: 1px solid rgba(255, 160, 122, 0.08) !important;
+        gap: 12px !important;
+    }
+
+    .trust-strip {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        padding: 14px 14px 0 !important;
+        background: transparent !important;
+    }
+
+    .trust-strip__item {
+        min-height: 62px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        text-align: center !important;
+        padding: 14px 10px !important;
+        border-radius: 18px !important;
+        background: var(--mobile-card) !important;
+        border: var(--mobile-border) !important;
+        box-shadow: var(--mobile-shadow) !important;
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    .hero.section {
+        min-height: auto !important;
+        height: auto !important;
+        padding-bottom: 28px !important;
+    }
+
+    .hero__mobile-wrapper {
+        border-radius: 0 0 30px 30px !important;
+        background:
+            radial-gradient(circle at top center, rgba(255, 160, 122, 0.12), transparent 38%),
+            linear-gradient(180deg, rgba(18, 12, 9, 0.22), rgba(18, 12, 9, 0)) !important;
+    }
+
+    .hero__mobile-top-title {
+        padding: 18px 16px 14px !important;
+        position: relative !important;
+    }
+
+    .hero__mobile-top-title::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 8px 12px auto 12px !important;
+        height: 100px !important;
+        background: linear-gradient(180deg, rgba(255, 160, 122, 0.08), transparent) !important;
+        border-radius: 24px !important;
+        pointer-events: none !important;
+    }
+
+    .hero__mobile-badge {
+        font-size: 9px !important;
+        letter-spacing: 0.24em !important;
+        padding: 8px 16px !important;
+        border-radius: 999px !important;
+        background: rgba(255, 160, 122, 0.12) !important;
+        border: 1px solid rgba(255, 160, 122, 0.14) !important;
+    }
+
+    .hero__mobile-top-title .hero__mobile-title-text {
+        font-size: clamp(38px, 11vw, 54px) !important;
+        line-height: 0.92 !important;
+        letter-spacing: 0.01em !important;
+        text-shadow: 0 6px 22px rgba(0, 0, 0, 0.34) !important;
+    }
+
+    .hero__mobile-title-accent {
+        filter: none !important;
+        background: linear-gradient(180deg, #ffd4bc 0%, #ff9a68 48%, #ff7f50 100%) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+    }
+
+    .hero__mobile-portrait-center {
+        padding: 12px 16px 20px !important;
+    }
+
+    .hero__mobile-portrait-img {
+        width: min(340px, 86vw) !important;
+        border-radius: 28px !important;
+        box-shadow:
+            0 22px 60px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(255, 160, 122, 0.08) !important;
+    }
+
+    .hero__mobile-portrait-center::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: auto 20% -8px 20% !important;
+        height: 36px !important;
+        background: radial-gradient(ellipse at center, rgba(255, 127, 80, 0.24) 0%, transparent 72%) !important;
+        filter: blur(18px) !important;
+        pointer-events: none !important;
+    }
+
+    .hero__mobile-content-around {
+        padding: 0 14px 22px !important;
+        gap: 16px !important;
+    }
+
+    .hero__mobile-schedule {
+        gap: 10px !important;
+    }
+
+    .hero__mobile-schedule-item,
+    .hero__mobile-learn-section,
+    .hero__mobile-target-card {
+        background: var(--mobile-card) !important;
+        border: var(--mobile-border) !important;
+        box-shadow: var(--mobile-glow) !important;
+    }
+
+    .hero__mobile-schedule-item {
+        border-radius: 18px !important;
+        padding: 16px 10px !important;
+        overflow: hidden !important;
+        position: relative !important;
+    }
+
+    .hero__mobile-schedule-item::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 0 auto 0 !important;
+        height: 2px !important;
+        background: linear-gradient(90deg, transparent, rgba(255, 160, 122, 0.6), transparent) !important;
+    }
+
+    .hero__mobile-schedule-date {
+        font-size: 18px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .hero__mobile-schedule-label {
+        font-size: 10px !important;
+        letter-spacing: 0.04em !important;
+    }
+
+    .hero__mobile-course-description {
+        margin-top: 2px !important;
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        font-style: normal !important;
+        color: rgba(255, 248, 220, 0.92) !important;
+    }
+
+    .hero__mobile-learn-section {
+        border-radius: 22px !important;
+        padding: 20px 18px !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .hero__mobile-learn-section::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: radial-gradient(circle at top right, rgba(255, 160, 122, 0.08), transparent 36%) !important;
+        pointer-events: none !important;
+    }
+
+    .hero__mobile-learn-title,
+    .hero__mobile-target-title {
+        font-size: 12px !important;
+        letter-spacing: 0.18em !important;
+        margin-bottom: 16px !important;
+    }
+
+    .hero__mobile-learn-list {
+        gap: 10px !important;
+    }
+
+    .hero__mobile-learn-list li {
+        padding: 12px 12px !important;
+        border-radius: 14px !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        font-size: 13px !important;
+        line-height: 1.55 !important;
+    }
+
+    .hero__mobile-cta {
+        width: 100% !important;
+    }
+
+    .btn-hero-cta-mobile,
+    .hero__mobile-cta .btn,
+    .courses__grid-five .btn,
+    .booking__form .btn-full {
+        width: 100% !important;
+        min-height: 54px !important;
+        border-radius: 18px !important;
+        font-size: 14px !important;
+        letter-spacing: 0.08em !important;
+        box-shadow: 0 14px 28px rgba(255, 127, 80, 0.18) !important;
+    }
+
+    .hero__mobile-target-section {
+        padding-top: 6px !important;
+        border-top: none !important;
+    }
+
+    .hero__mobile-target-grid {
+        gap: 12px !important;
+    }
+
+    .hero__mobile-target-card {
+        border-radius: 18px !important;
+        padding: 18px 14px !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .hero__mobile-target-card::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 55%) !important;
+        pointer-events: none !important;
+    }
+
+    .hero__mobile-target-icon {
+        width: 48px !important;
+        height: 48px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .hero__mobile-target-card-title {
+        font-size: 11px !important;
+        letter-spacing: 0.08em !important;
+    }
+
+    .hero__mobile-target-card-text {
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+    }
+
+    .section__header {
+        margin-bottom: 24px !important;
+        text-align: center !important;
+    }
+
+    .section__label {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 30px !important;
+        padding: 7px 14px !important;
+        border-radius: 999px !important;
+        background: rgba(255, 160, 122, 0.1) !important;
+        border: 1px solid rgba(255, 160, 122, 0.12) !important;
+        font-size: 10px !important;
+        letter-spacing: 0.18em !important;
+    }
+
+    .section__title {
+        font-size: clamp(30px, 9vw, 40px) !important;
+        line-height: 0.98 !important;
+        text-align: center !important;
+    }
+
+    /* Картки — суцільний стиль з акцентною смугою */
+    .courses__grid-five .course__card-elegant,
+    .courses__grid-five .course__card-featured-elegant {
+        border-radius: 18px !important;
+        padding: 28px 20px 24px !important;
+        padding-top: 32px !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-top: none !important;
+        background: linear-gradient(180deg, rgba(28, 32, 40, 0.98) 0%, rgba(18, 20, 26, 0.99) 100%) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow:
+            0 4px 20px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(0, 0, 0, 0.2) inset !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .courses__grid-five .course__card-elegant::before {
+        content: '' !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 5px !important;
+        z-index: 1 !important;
+        border-radius: 18px 18px 0 0 !important;
+        pointer-events: none !important;
+    }
+
+    .courses__grid-five .course__card-elegant:nth-child(1)::before {
+        background: linear-gradient(90deg, #4a9d7a, #6bc4a0) !important;
+    }
+    .courses__grid-five .course__card-elegant:nth-child(2)::before {
+        background: linear-gradient(90deg, #3d8ba8, #5eb8d4) !important;
+    }
+    .courses__grid-five .course__card-elegant:nth-child(3)::before {
+        background: linear-gradient(90deg, #e85a2e, #ff9f5a) !important;
+    }
+    .courses__grid-five .course__card-elegant:nth-child(4)::before {
+        background: linear-gradient(90deg, #7a6bb5, #a898e0) !important;
+    }
+    .courses__grid-five .course__card-elegant:nth-child(5)::before {
+        background: linear-gradient(90deg, #b8941f, #e8c84a) !important;
+    }
+
+    .courses__grid-five .course__card-elegant:nth-child(1) { border-left: 4px solid #4a9d7a !important; }
+    .courses__grid-five .course__card-elegant:nth-child(2) { border-left: 4px solid #3d8ba8 !important; }
+    .courses__grid-five .course__card-elegant:nth-child(3) { border-left: 4px solid #e85a2e !important; }
+    .courses__grid-five .course__card-elegant:nth-child(4) { border-left: 4px solid #7a6bb5 !important; }
+    .courses__grid-five .course__card-elegant:nth-child(5) { border-left: 4px solid #b8941f !important; }
+
+    .courses__grid-five .course__card-elegant::after {
+        display: none !important;
+    }
+
+    .courses__grid-five .course__card-featured-elegant {
+        border: 1px solid rgba(255, 127, 107, 0.25) !important;
+        border-left: 4px solid #e85a2e !important;
+        background: linear-gradient(180deg, rgba(38, 30, 28, 0.98) 0%, rgba(24, 18, 16, 0.99) 100%) !important;
+        box-shadow:
+            0 6px 24px rgba(0, 0, 0, 0.45),
+            0 0 0 1px rgba(0, 0, 0, 0.25) inset !important;
+    }
+
+    .courses__grid-five .course__card-featured-elegant::before {
+        background: linear-gradient(90deg, #e85a2e, #ff9f5a) !important;
+        height: 6px !important;
+    }
+
+    .courses__grid-five .course__card-elegant h3 {
+        font-family: 'Inter', system-ui, sans-serif !important;
+        font-size: clamp(24px, 7vw, 28px) !important;
+        font-weight: 400 !important;
+        line-height: 1.15 !important;
+        letter-spacing: -0.04em !important;
+        margin-bottom: 10px !important;
+        color: #fff !important;
+        position: relative !important;
+        z-index: 1 !important;
+    }
+
+    .courses__grid-five .course__card-elegant .course__description {
+        font-family: 'Inter', system-ui, sans-serif !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: rgba(255, 255, 255, 0.6) !important;
+        position: relative !important;
+        z-index: 1 !important;
+        font-weight: 300 !important;
+        margin-bottom: 24px !important;
+    }
+
+    .courses__grid-five .course__card-elegant .course__features li {
+        padding: 0 !important;
+        font-family: 'Inter', system-ui, sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 300 !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        border: none !important;
+        position: relative !important;
+        z-index: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .courses__grid-five .course__card-elegant .course__features li i {
+        font-size: 10px !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        width: 20px !important;
+        height: 20px !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .courses__grid-five .course__card-elegant .course__tier {
+        position: relative !important;
+        z-index: 1 !important;
+        font-family: 'Inter', system-ui, sans-serif !important;
+        font-size: 10px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.15em !important;
+        padding: 5px 12px !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        margin-bottom: 14px !important;
+    }
+
+    .courses__grid-five .course__icon-elegant {
+        position: relative !important;
+        z-index: 1 !important;
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 10px !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-bottom: 16px !important;
+    }
+
+    .courses__grid-five .course__card-elegant:nth-child(1) .course__icon-elegant i { color: #6bc4a0 !important; }
+    .courses__grid-five .course__card-elegant:nth-child(2) .course__icon-elegant i { color: #5eb8d4 !important; }
+    .courses__grid-five .course__card-elegant:nth-child(3) .course__icon-elegant i { color: #ff9f5a !important; }
+    .courses__grid-five .course__card-elegant:nth-child(4) .course__icon-elegant i { color: #a898e0 !important; }
+    .courses__grid-five .course__card-elegant:nth-child(5) .course__icon-elegant i { color: #e8c84a !important; }
+
+    .courses__grid-five .course__icon-elegant i {
+        font-size: 18px !important;
+        background: none !important;
+        -webkit-background-clip: unset !important;
+        -webkit-text-fill-color: unset !important;
+        filter: none !important;
+    }
+
+    .courses__grid-five .course__card-ribbon {
+        position: absolute !important;
+        top: 18px !important;
+        left: 18px !important;
+        right: auto !important;
+        transform: none !important;
+        padding: 5px 12px !important;
+        border-radius: 8px !important;
+        font-family: 'Inter', system-ui, sans-serif !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.1em !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        color: #1a1d24 !important;
+        border: none !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+        z-index: 3 !important;
+    }
+
+    .courses__grid-five .course__card-elegant:first-child {
+        padding-top: 42px !important;
+    }
+
+    .courses__grid-five .course__card-elegant > * {
+        position: relative !important;
+        z-index: 2 !important;
+    }
+
+    .price-old {
+        font-size: 14px !important;
+    }
+
+    .price-new {
+        font-size: 26px !important;
+    }
+
+    .course__price {
+        padding: 12px 14px !important;
+        border-radius: 16px !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 160, 122, 0.08) !important;
+    }
+
+    .gallery__card {
+        padding-bottom: 4px !important;
+    }
+
+    .gallery__card-frame {
+        border-radius: 22px !important;
+        box-shadow: var(--mobile-glow) !important;
+        position: relative !important;
+    }
+
+    .gallery__card-frame::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 22%) !important;
+        pointer-events: none !important;
+        z-index: 1 !important;
+    }
+
+    .gallery__card-photos,
+    .gallery__card-photos--works,
+    .gallery__card-photos--students {
+        border-radius: 18px !important;
+    }
+
+    .gallery__card--premium .gallery__info {
+        padding-top: 14px !important;
+    }
+
+    .gallery__card--premium .gallery__info h4 {
+        font-size: 22px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .gallery__info-sub {
+        font-size: 10px !important;
+        letter-spacing: 0.16em !important;
+    }
+
+    .testimonial__card {
+        border-radius: 22px !important;
+        padding: 22px 18px !important;
+        background: var(--mobile-card-soft) !important;
+        border: var(--mobile-border) !important;
+        box-shadow: var(--mobile-glow) !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .testimonial__card::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: radial-gradient(circle at top right, rgba(255, 160, 122, 0.08), transparent 34%) !important;
+        pointer-events: none !important;
+    }
+
+    .testimonial__text {
+        font-size: 15px !important;
+        line-height: 1.65 !important;
+    }
+
+    .testimonials__navigation {
+        margin-top: 18px !important;
+    }
+
+    .testimonial__nav {
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 14px !important;
+    }
+
+    .booking__content {
+        padding: 0 4px !important;
+    }
+
+    .booking__description {
+        font-size: 15px !important;
+        line-height: 1.65 !important;
+        margin-bottom: 24px !important;
+        text-align: center !important;
+    }
+
+    .booking__contact {
+        gap: 14px !important;
+    }
+
+    .booking__contact-item {
+        align-items: flex-start !important;
+        gap: 14px !important;
+        padding: 14px !important;
+        border-radius: 18px !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 160, 122, 0.08) !important;
+    }
+
+    .booking__contact-item i {
+        width: 46px !important;
+        height: 46px !important;
+        border-radius: 14px !important;
+        font-size: 18px !important;
+    }
+
+    .booking__contact-item a,
+    .booking__contact-item p {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+    }
+
+    .booking__form-wrapper {
+        border-radius: 24px !important;
+        box-shadow: var(--mobile-glow) !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .booking__form-wrapper::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: radial-gradient(circle at top right, rgba(255, 160, 122, 0.08), transparent 40%) !important;
+        pointer-events: none !important;
+    }
+
+    .booking__form .form-group input,
+    .booking__form .form-group textarea {
+        min-height: 54px !important;
+        padding: 16px 16px !important;
+        border-radius: 16px !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 160, 122, 0.1) !important;
+    }
+
+    .booking__form .form-group textarea {
+        min-height: 120px !important;
+    }
+
+    .footer {
+        padding-top: 34px !important;
+    }
+
+    .footer__top {
+        display: grid !important;
+        gap: 24px !important;
+    }
+
+    .footer__brand,
+    .footer__links {
+        padding: 18px !important;
+        border-radius: 22px !important;
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 160, 122, 0.08) !important;
+        box-shadow: var(--mobile-shadow) !important;
+    }
+
+    .footer__links {
+        display: grid !important;
+        gap: 18px !important;
+    }
+
+    .footer__col h4 {
+        margin-bottom: 10px !important;
+    }
+
+    .footer__share {
+        justify-content: center !important;
+        padding: 16px 0 8px !important;
+    }
+
+    .footer__bottom {
+        text-align: center !important;
+        gap: 12px !important;
+    }
+
+    .footer__legal {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        align-items: center !important;
+    }
+
+    .mobile-quickbar {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        z-index: 1100 !important;
+        display: grid !important;
+        grid-template-columns: 1.15fr 1fr !important;
+        gap: 10px !important;
+        padding: 10px !important;
+        border-radius: 22px !important;
+        background: rgba(10, 8, 6, 0.82) !important;
+        border: 1px solid rgba(255, 160, 122, 0.12) !important;
+        backdrop-filter: blur(16px) saturate(130%) !important;
+        -webkit-backdrop-filter: blur(16px) saturate(130%) !important;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+    }
+
+    .mobile-quickbar__btn {
+        min-height: 54px !important;
+        border-radius: 16px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+    }
+
+    .mobile-quickbar__btn i {
+        font-size: 14px !important;
+    }
+
+    .mobile-quickbar__btn--primary {
+        background: linear-gradient(135deg, #ffb088 0%, #ff8c42 45%, #ff7f50 100%) !important;
+        color: #1a120b !important;
+        box-shadow: 0 12px 28px rgba(255, 127, 80, 0.26) !important;
+    }
+
+    .mobile-quickbar__btn--secondary {
+        background: rgba(255, 255, 255, 0.04) !important;
+        color: #fff8dc !important;
+        border: 1px solid rgba(255, 160, 122, 0.1) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding-top: 70px !important;
+    }
+
+    .trust-strip {
+        grid-template-columns: 1fr !important;
+    }
+
+    .hero__mobile-top-title .hero__mobile-title-text {
+        font-size: clamp(34px, 12vw, 46px) !important;
+    }
+
+    .hero__mobile-portrait-img {
+        width: min(320px, 88vw) !important;
+    }
+
+    .hero__mobile-schedule {
+        flex-direction: row !important;
+    }
+
+    .hero__mobile-schedule-item {
+        min-height: 86px !important;
+    }
+
+    .section__title {
+        font-size: clamp(28px, 9vw, 34px) !important;
+    }
+
+    .courses__grid-five .course__card-elegant h3 {
+        font-size: 24px !important;
+    }
+
+    .testimonial__card,
+    .booking__form-wrapper,
+    .footer__brand,
+    .footer__links {
+        border-radius: 20px !important;
+    }
+
+    .mobile-quickbar {
+        left: 10px !important;
+        right: 10px !important;
+        padding: 8px !important;
+        gap: 8px !important;
+        border-radius: 20px !important;
+    }
+
+    .mobile-quickbar__btn {
+        min-height: 50px !important;
+        font-size: 12px !important;
+    }
+}
